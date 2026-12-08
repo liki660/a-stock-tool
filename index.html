@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){
+  var ua = navigator.userAgent || "";
+  var isMobile = /Android|iPhone|iPad|iPod|MicroMessenger|Mobile|Windows Phone/i.test(ua)
+    || (window.innerWidth && window.innerWidth < 820);
+  if(isMobile){ document.documentElement.className = "is-mobile"; }
+})();
+</script>
 <title>A股学习小工具</title>
 <style>
   :root{
@@ -159,6 +167,25 @@
     .card{padding:10px 12px; min-height:0;}
     .modal{width:calc(100% - 32px); max-width:360px;}
   }
+  html.is-mobile{height:auto;}
+  html.is-mobile body{height:auto; overflow:auto; -webkit-overflow-scrolling:touch;}
+  html.is-mobile header{height:auto; min-height:52px; flex-wrap:wrap; padding:8px 12px; gap:10px;}
+  html.is-mobile .brand{font-size:15px;}
+  html.is-mobile main{flex-direction:column; height:auto;}
+  html.is-mobile .sidebar{width:100%; min-width:0; overflow:visible; border-right:none;}
+  html.is-mobile .watch-panel{flex:none; max-height:none; overflow-y:visible;}
+  html.is-mobile .alert-panel{max-height:none;}
+  html.is-mobile .content{padding:10px 10px 24px; overflow:visible;}
+  html.is-mobile .sh-name{font-size:17px;}
+  html.is-mobile .sh-price{font-size:24px;}
+  html.is-mobile .sh-chg{font-size:13px;}
+  html.is-mobile .sh-stats{gap:8px 14px; font-size:11px;}
+  html.is-mobile .toolbar{gap:10px;}
+  html.is-mobile .tf-group button{padding:6px 10px; font-size:12px;}
+  html.is-mobile .chart-wrap{flex:none; height:340px; min-height:0;}
+  html.is-mobile .cards{grid-template-columns:1fr 1fr; gap:8px;}
+  html.is-mobile .card{padding:10px 12px; min-height:0;}
+  html.is-mobile .modal{width:calc(100% - 32px); max-width:360px;}
   @media (max-width:480px){
     .cards{grid-template-columns:1fr;}
   }
@@ -832,6 +859,11 @@ window.addEventListener("mousemove", e => {
 });
 window.addEventListener("mouseup", () => { dragging = null; });
 window.addEventListener("resize", resizeCanvas);
+window.addEventListener("resize", () => {
+  const ua = navigator.userAgent || "";
+  const m = /Android|iPhone|iPad|iPod|MicroMessenger|Mobile|Windows Phone/i.test(ua) || window.innerWidth < 820;
+  document.documentElement.classList.toggle("is-mobile", m);
+});
 
 // 移动端触控：单指横向拖动平移图表，纵向滑动滚动页面，点按显示当根K线信息
 let touchStart = null, touchAxis = null;
